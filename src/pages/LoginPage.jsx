@@ -67,26 +67,27 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 bg-cyber-grid flex items-center justify-center p-5 relative overflow-hidden">
+    <div className="min-h-screen bg-[#fffbf7] dark:bg-[#0b1120] bg-theme-grid flex items-center justify-center p-5 relative overflow-hidden">
+      <div className="pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full bg-orange-300/30 dark:bg-slate-200/8 blur-[100px]" />
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md glass-panel rounded-2xl p-7 sm:p-9 relative z-10 shadow-xl"
+        className="w-full max-w-md theme-card rounded-3xl p-7 sm:p-9 relative z-10 shadow-xl"
       >
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 mb-6 transition"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 dark:text-slate-400 hover:text-orange-600 dark:hover:text-white mb-6 transition"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to Portfolio
         </Link>
 
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-11 h-11 rounded-xl bg-slate-900 dark:bg-blue-600 flex items-center justify-center">
+          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 dark:from-slate-100 dark:to-slate-300 flex items-center justify-center shadow-md shadow-orange-500/25">
             {mode === "setup" ? (
-              <ShieldCheck className="w-5 h-5 text-white" />
+              <ShieldCheck className="w-5 h-5 text-white dark:text-slate-900" />
             ) : (
-              <Lock className="w-5 h-5 text-white" />
+              <Lock className="w-5 h-5 text-white dark:text-slate-900" />
             )}
           </div>
           <div>
@@ -189,7 +190,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-sm font-semibold transition disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full btn-primary text-sm font-bold disabled:opacity-60"
             >
               {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
               {mode === "setup" ? "Create Admin & Launch CMS" : "Sign In to Dashboard"}

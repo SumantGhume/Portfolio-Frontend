@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Sun, Moon, Menu, X, Lock, LayoutDashboard, Code2 } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 import { useAuth } from "../../context/AuthContext";
@@ -19,6 +19,9 @@ export default function Navbar({ brandName = "Sumant.dev" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
 
   useEffect(() => {
     const onScroll = () => {
@@ -52,38 +55,44 @@ export default function Navbar({ brandName = "Sumant.dev" }) {
           scrolled ? "glass-nav py-3" : "py-4"
         }`}
       >
+        {/* Energetic top scroll progress bar */}
+        <motion.div
+          style={{ scaleX }}
+          className="fixed top-0 left-0 right-0 h-[3px] origin-left scroll-progress z-50"
+        />
+
         <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
           <button
             type="button"
             onClick={() => scrollTo("home")}
             className="flex items-center gap-2.5 group"
           >
-            <div className="w-9 h-9 rounded-lg bg-slate-900 dark:bg-blue-600 flex items-center justify-center transition group-hover:opacity-90">
-              <Code2 className="w-5 h-5 text-white" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 dark:from-slate-100 dark:to-slate-300 flex items-center justify-center shadow-md shadow-orange-500/30 dark:shadow-slate-200/20 group-hover:scale-105 transition">
+              <Code2 className="w-5 h-5 text-white dark:text-slate-900" />
             </div>
-            <span className="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+            <span className="font-display font-bold text-lg tracking-tight text-stone-900 dark:text-slate-100">
               {brandName}
             </span>
           </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1 p-1 rounded-full glass-panel">
+          <div className="hidden md:flex items-center gap-1 p-1 rounded-full theme-card">
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => scrollTo(item.id)}
-                className={`relative px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                className={`relative px-4 py-1.5 rounded-full text-sm font-semibold transition-colors ${
                   active === item.id
-                    ? "text-white"
-                    : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                    ? "text-white dark:text-slate-900"
+                    : "text-stone-600 dark:text-slate-300 hover:text-orange-600 dark:hover:text-white"
                 }`}
               >
                 {active === item.id && (
                   <motion.span
                     layoutId="nav-active-pill"
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-full bg-slate-900 dark:bg-blue-600"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-orange-600 to-orange-500 dark:from-slate-100 dark:to-slate-300 shadow-sm"
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
@@ -96,24 +105,24 @@ export default function Navbar({ brandName = "Sumant.dev" }) {
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              title={isDark ? "Switch to light theme" : "Switch to dark theme"}
-              className="p-2.5 rounded-lg glass-panel text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition"
+              title={isDark ? "Switch to Orange & White Light Theme" : "Switch to Moonlight Dark Theme"}
+              className="p-2.5 rounded-xl theme-card text-orange-600 dark:text-slate-100 hover:scale-105 transition"
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
             <Link
               to={isAuthenticated ? "/admin" : "/login"}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold tracking-wide glass-panel text-slate-700 dark:text-slate-200 hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 transition"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide theme-card text-stone-700 dark:text-slate-200 hover:text-orange-600 dark:hover:text-white transition"
             >
               {isAuthenticated ? (
                 <>
-                  <LayoutDashboard className="w-3.5 h-3.5" />
+                  <LayoutDashboard className="w-3.5 h-3.5 text-orange-500 dark:text-slate-200" />
                   Dashboard
                 </>
               ) : (
                 <>
-                  <Lock className="w-3.5 h-3.5" />
+                  <Lock className="w-3.5 h-3.5 text-orange-500 dark:text-slate-300" />
                   Admin
                 </>
               )}
@@ -122,7 +131,7 @@ export default function Navbar({ brandName = "Sumant.dev" }) {
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
-              className="md:hidden p-2.5 rounded-lg glass-panel text-slate-700 dark:text-slate-200"
+              className="md:hidden p-2.5 rounded-xl theme-card text-stone-800 dark:text-slate-100"
               aria-label="Toggle menu"
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -138,27 +147,27 @@ export default function Navbar({ brandName = "Sumant.dev" }) {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="fixed top-[68px] inset-x-4 z-40 md:hidden rounded-xl glass-panel p-3.5 shadow-xl space-y-1"
+            className="fixed top-[68px] inset-x-4 z-40 md:hidden rounded-2xl theme-card p-3.5 shadow-2xl space-y-1"
           >
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => scrollTo(item.id)}
-                className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium transition ${
+                className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition ${
                   active === item.id
-                    ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300"
-                    : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    ? "bg-orange-50 dark:bg-slate-800 text-orange-600 dark:text-white"
+                    : "text-stone-700 dark:text-slate-300 hover:bg-orange-50/60 dark:hover:bg-slate-800/60"
                 }`}
               >
                 {item.label}
               </button>
             ))}
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-700">
+            <div className="pt-2 border-t border-orange-100 dark:border-slate-700">
               <Link
                 to={isAuthenticated ? "/admin" : "/login"}
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg bg-slate-900 dark:bg-blue-600 text-white text-sm font-semibold"
+                className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl btn-primary text-sm font-semibold"
               >
                 {isAuthenticated ? (
                   <>

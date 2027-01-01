@@ -24,24 +24,26 @@ export default function SkillsSection({ skillCategories = [], techItems = [] }) 
   return (
     <section
       id="skills"
-      className="py-24 bg-white dark:bg-slate-950/50 border-t border-slate-200/80 dark:border-slate-800/80"
+      className="py-24 bg-white dark:bg-[#0f172a] border-t border-orange-100 dark:border-slate-800/80 relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Section Header */}
+      <div className="pointer-events-none absolute top-24 left-0 w-80 h-80 rounded-full bg-orange-200/30 dark:bg-slate-200/5 blur-[100px]" />
+
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           className="text-center max-w-2xl mx-auto mb-12"
         >
-          <span className="inline-block text-xs font-mono-tech uppercase tracking-[0.2em] text-blue-700 dark:text-blue-400 mb-3">
-            Technical Expertise
+          <span className="inline-block px-3 py-1 rounded-full text-xs font-mono-tech uppercase tracking-[0.18em] badge-accent mb-3">
+            Technical Arsenal
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-3">
-            Skills &amp; Technologies
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-stone-900 dark:text-slate-100 mb-3">
+            Skills &amp; <span className="text-accent">Technologies</span>
           </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-base">
-            Core engineering competencies across enterprise APIs, full-stack web applications, databases, and AI pipelines.
+          <p className="text-stone-600 dark:text-slate-400 text-base">
+            Interactive 3D tech sphere and core engineering proficiencies powered dynamically from MongoDB.
           </p>
         </motion.div>
 
@@ -55,20 +57,20 @@ export default function SkillsSection({ skillCategories = [], techItems = [] }) 
               viewport={{ once: true, margin: "-60px" }}
               transition={{ delay: idx * 0.06 }}
             >
-              <TiltCard3D maxTilt={4} className="h-full">
-                <div className="glass-panel rounded-2xl p-6 sm:p-7 h-full">
+              <TiltCard3D maxTilt={5} className="h-full">
+                <div className="theme-card rounded-2xl p-6 sm:p-7 h-full">
                   <div className="flex items-start gap-4 mb-5">
-                    <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/70 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-orange-50 dark:bg-slate-800 border border-orange-200 dark:border-slate-600/60 flex items-center justify-center shrink-0">
                       <DynamicIcon
                         name={cat.icon}
-                        className="w-5 h-5 text-blue-700 dark:text-blue-400"
+                        className="w-5 h-5 text-orange-600 dark:text-slate-100"
                       />
                     </div>
                     <div>
-                      <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+                      <h3 className="font-display text-lg font-bold text-stone-900 dark:text-white">
                         {cat.title}
                       </h3>
-                      <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                      <p className="text-sm text-stone-500 dark:text-slate-400 mt-0.5">
                         {cat.description}
                       </p>
                     </div>
@@ -78,25 +80,25 @@ export default function SkillsSection({ skillCategories = [], techItems = [] }) 
                     {(cat.skills || []).map((skill) => (
                       <div key={skill._id || skill.name}>
                         <div className="flex items-center justify-between text-sm mb-1.5">
-                          <span className="font-medium text-slate-800 dark:text-slate-200">
+                          <span className="font-semibold text-stone-800 dark:text-slate-200">
                             {skill.name}
                             {skill.years && (
-                              <span className="ml-1.5 text-xs text-slate-400 font-normal">
+                              <span className="ml-1.5 text-xs text-stone-400 dark:text-slate-500 font-normal">
                                 ({skill.years})
                               </span>
                             )}
                           </span>
-                          <span className="font-mono-tech text-xs text-slate-500 dark:text-slate-400">
+                          <span className="font-mono-tech text-xs font-semibold text-orange-600 dark:text-slate-300">
                             {skill.level}%
                           </span>
                         </div>
-                        <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                        <div className="h-2.5 rounded-full bg-orange-100/80 dark:bg-slate-800 overflow-hidden">
                           <motion.div
                             initial={{ width: 0 }}
                             whileInView={{ width: `${skill.level}%` }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.85, ease: "easeOut" }}
-                            className="h-full rounded-full bg-blue-600 dark:bg-blue-500"
+                            transition={{ duration: 0.9, ease: "easeOut" }}
+                            className="h-full rounded-full bar-accent"
                           />
                         </div>
                       </div>
@@ -108,17 +110,17 @@ export default function SkillsSection({ skillCategories = [], techItems = [] }) 
           ))}
         </div>
 
-        {/* Languages & Stack Header + View Toggle */}
+        {/* Languages & Stack Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
-            <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-              Languages, Frameworks &amp; Tools
+            <h3 className="font-display text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white">
+              Languages, Frameworks &amp; <span className="text-accent">Tools</span>
             </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Rotate the 3D tech sphere or filter by category below.
+            <p className="text-sm text-stone-500 dark:text-slate-400 mt-1">
+              Drag to spin the 3D tech sphere or filter by stack group.
             </p>
           </div>
-          <div className="inline-flex p-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 self-start">
+          <div className="inline-flex p-1 rounded-xl bg-orange-50 dark:bg-slate-800 border border-orange-200 dark:border-slate-700 self-start">
             {[
               { key: "both", label: "3D + Grid", icon: Box },
               { key: "3d", label: "3D Sphere", icon: Box },
@@ -128,10 +130,10 @@ export default function SkillsSection({ skillCategories = [], techItems = [] }) 
                 key={mode.key}
                 type="button"
                 onClick={() => setViewMode(mode.key)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                   viewMode === mode.key
-                    ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                    ? "bg-orange-600 dark:bg-slate-100 text-white dark:text-slate-900 shadow-sm"
+                    : "text-stone-600 dark:text-slate-300 hover:text-orange-600 dark:hover:text-white"
                 }`}
               >
                 <mode.icon className="w-3.5 h-3.5" />
@@ -148,10 +150,10 @@ export default function SkillsSection({ skillCategories = [], techItems = [] }) 
               key={grp}
               type="button"
               onClick={() => setActiveGroup(grp)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition border ${
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition border ${
                 activeGroup === grp
-                  ? "bg-slate-900 dark:bg-blue-600 text-white border-slate-900 dark:border-blue-600"
-                  : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-400"
+                  ? "bg-gradient-to-r from-orange-600 to-orange-500 dark:from-slate-100 dark:to-slate-300 text-white dark:text-slate-900 border-transparent shadow-sm"
+                  : "bg-white dark:bg-slate-800 text-stone-600 dark:text-slate-300 border-orange-200 dark:border-slate-700 hover:border-orange-400 dark:hover:border-slate-400"
               }`}
             >
               {grp}
@@ -168,21 +170,22 @@ export default function SkillsSection({ skillCategories = [], techItems = [] }) 
         {(viewMode === "grid" || viewMode === "both") && (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
             {filteredTech.map((item) => (
-              <div
+              <motion.div
                 key={item._id || item.name}
-                className="glass-panel rounded-xl p-3.5 flex flex-col gap-1.5 hover:border-blue-300 dark:hover:border-blue-700 transition-colors"
+                whileHover={{ y: -3, scale: 1.02 }}
+                className="theme-card rounded-xl p-3.5 flex flex-col gap-1.5 cursor-default"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">
+                  <span className="font-semibold text-sm text-stone-900 dark:text-slate-100 truncate">
                     {item.name}
                   </span>
-                  <span className="w-2 h-2 rounded-full shrink-0 bg-blue-600 dark:bg-blue-400" />
+                  <span className="w-2.5 h-2.5 rounded-full shrink-0 bg-orange-500 dark:bg-slate-200" />
                 </div>
-                <div className="flex items-center justify-between text-[11px] font-mono-tech text-slate-500 dark:text-slate-400">
+                <div className="flex items-center justify-between text-[11px] font-mono-tech text-stone-500 dark:text-slate-400">
                   <span className="truncate">{item.group}</span>
                   <span>{item.proficiency || 80}%</span>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         )}

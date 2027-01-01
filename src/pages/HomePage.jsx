@@ -57,7 +57,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <div className="min-h-screen bg-[#fffbf7] dark:bg-[#0b1120] text-stone-900 dark:text-slate-100 transition-colors duration-300">
       <Navbar brandName={data.profile.brandName} />
       <main>
         <HeroSection profile={data.profile} />
@@ -77,11 +77,11 @@ export default function HomePage() {
             ? "Connected to live MongoDB portfolio API"
             : "Displaying local preview data"
         }
-        className="fixed bottom-4 left-4 z-30 hidden sm:flex items-center gap-2 px-3 py-1 rounded-full glass-panel text-[11px] font-mono-tech text-slate-500 dark:text-slate-400"
+        className="fixed bottom-4 left-4 z-30 hidden sm:flex items-center gap-2 px-3 py-1 rounded-full theme-card text-[11px] font-mono-tech text-stone-600 dark:text-slate-300"
       >
         <span
-          className={`w-1.5 h-1.5 rounded-full ${
-            isLiveDb ? "bg-emerald-600 dark:bg-emerald-400" : "bg-amber-500"
+          className={`w-2 h-2 rounded-full ${
+            isLiveDb ? "bg-orange-500 dark:bg-slate-200" : "bg-amber-500"
           }`}
         />
         {isLiveDb ? "Live DB" : "Preview Mode"}

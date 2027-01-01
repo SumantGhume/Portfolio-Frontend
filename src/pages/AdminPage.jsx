@@ -131,17 +131,17 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 flex">
+    <div className="min-h-screen bg-[#fffbf7] dark:bg-[#0b1120] text-stone-900 dark:text-slate-100 flex">
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 glass-panel border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-300 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 glass-panel border-r border-orange-100 dark:border-slate-800 flex flex-col transition-transform duration-300 lg:static lg:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="p-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+        <div className="p-5 flex items-center justify-between border-b border-orange-100 dark:border-slate-800">
           <div>
-            <div className="font-display font-bold text-lg text-slate-900 dark:text-white">Portfolio CMS</div>
-            <div className="text-[11px] font-mono-tech text-slate-500 truncate">{user.email}</div>
+            <div className="font-display font-bold text-lg text-accent">Portfolio CMS</div>
+            <div className="text-[11px] font-mono-tech text-stone-500 dark:text-slate-400 truncate">{user.email}</div>
           </div>
           <button
             type="button"
@@ -164,10 +164,10 @@ export default function AdminPage() {
                   setTab(item.id);
                   setSidebarOpen(false);
                 }}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${
                   active
-                    ? "bg-slate-900 dark:bg-blue-600 text-white"
-                    : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    ? "bg-gradient-to-r from-orange-600 to-orange-500 dark:from-slate-100 dark:to-slate-300 text-white dark:text-slate-900 shadow-sm"
+                    : "text-stone-600 dark:text-slate-300 hover:bg-orange-50 dark:hover:bg-slate-800"
                 }`}
               >
                 <span className="flex items-center gap-3">
@@ -273,19 +273,19 @@ export default function AdminPage() {
                     ))}
                   </div>
 
-                  <div className="glass-panel rounded-xl p-6 space-y-4">
+                  <div className="glass-panel rounded-2xl p-6 space-y-4">
                     <h3 className="font-display font-bold text-lg">Quick Actions</h3>
                     <div className="flex flex-wrap gap-3">
-                      <button onClick={() => setTab("projects")} className="px-4 py-2 rounded-lg bg-slate-900 dark:bg-blue-600 text-white text-sm font-semibold">
+                      <button onClick={() => setTab("projects")} className="px-4 py-2 rounded-full btn-primary text-sm font-bold">
                         Manage Projects &amp; Images
                       </button>
-                      <button onClick={() => setTab("tech")} className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:border-blue-500">
+                      <button onClick={() => setTab("tech")} className="px-4 py-2 rounded-full btn-secondary text-sm font-semibold">
                         Add Languages / Tools
                       </button>
-                      <button onClick={() => setTab("skills")} className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:border-blue-500">
+                      <button onClick={() => setTab("skills")} className="px-4 py-2 rounded-full btn-secondary text-sm font-semibold">
                         Edit Skills
                       </button>
-                      <button onClick={handleSeedMissing} className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-medium">
+                      <button onClick={handleSeedMissing} className="px-4 py-2 rounded-full btn-secondary text-sm font-medium">
                         Fill Empty Defaults
                       </button>
                     </div>

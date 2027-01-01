@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useTheme } from "../../context/ThemeContext";
 
 export default function TiltCard3D({
   children,
@@ -7,6 +8,7 @@ export default function TiltCard3D({
   glare = true,
   onClick,
 }) {
+  const { isDark } = useTheme();
   const cardRef = useRef(null);
   const [transform, setTransform] = useState(
     "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)"
@@ -28,7 +30,7 @@ export default function TiltCard3D({
     setTransform(
       `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(
         2
-      )}deg) scale3d(1.01, 1.01, 1.01)`
+      )}deg) scale3d(1.015, 1.015, 1.015)`
     );
     setGlarePos({
       x: (x / rect.width) * 100,
@@ -56,8 +58,10 @@ export default function TiltCard3D({
         <div
           className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 z-20"
           style={{
-            opacity: glarePos.opacity * 0.09,
-            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(37,99,235,0.6), transparent 60%)`,
+            opacity: glarePos.opacity * 0.14,
+            background: isDark
+              ? `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(226,232,240,0.85), transparent 62%)`
+              : `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(249,115,22,0.7), transparent 62%)`,
           }}
         />
       )}
