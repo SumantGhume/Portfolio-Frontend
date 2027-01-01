@@ -6,14 +6,14 @@ export default function Footer({ profile }) {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
-    <footer className="relative border-t border-slate-200/80 dark:border-slate-800/80 py-14 px-5 sm:px-8">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-        <div className="flex flex-col items-center md:items-start gap-2 text-center md:text-left">
+    <footer className="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-12 px-5 sm:px-8">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="flex flex-col items-center md:items-start gap-1.5 text-center md:text-left">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-500 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-md bg-slate-900 dark:bg-blue-600 flex items-center justify-center">
               <Code2 className="w-4 h-4 text-white" />
             </div>
-            <span className="font-display font-bold text-lg text-slate-900 dark:text-white">
+            <span className="font-display font-bold text-base text-slate-900 dark:text-white">
               {profile.fullName}
             </span>
           </div>
@@ -22,7 +22,7 @@ export default function Footer({ profile }) {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           {(profile.socials || []).map((social) => (
             <a
               key={social.name}
@@ -30,17 +30,17 @@ export default function Footer({ profile }) {
               target={social.url.startsWith("http") ? "_blank" : undefined}
               rel={social.url.startsWith("http") ? "noopener noreferrer" : undefined}
               aria-label={social.name}
-              className="p-2.5 rounded-xl glass-panel text-slate-600 dark:text-slate-300 hover:text-sky-500 transition"
+              className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition"
             >
               <SocialIcon name={social.icon || social.name} className="w-4 h-4" />
             </a>
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <Link
             to="/login"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl glass-panel text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-sky-500 transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-blue-600 transition"
           >
             <Lock className="w-3.5 h-3.5" />
             Admin CMS
@@ -48,7 +48,7 @@ export default function Footer({ profile }) {
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl glass-panel text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-sky-500/50 transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-blue-400 transition"
           >
             <ArrowUp className="w-3.5 h-3.5" />
             Top

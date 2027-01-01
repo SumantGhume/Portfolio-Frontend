@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ExternalLink, Search, Sparkles, X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
+import { ExternalLink, Search, X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { FiGithub } from "react-icons/fi";
 import TiltCard3D from "../three/TiltCard3D";
 
@@ -38,29 +38,30 @@ export default function ProjectsSection({ projects = [] }) {
     : [];
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden bg-cyber-grid">
-      <div className="pointer-events-none absolute top-20 right-1/4 w-[420px] h-[420px] rounded-full bg-purple-500/12 blur-[120px]" />
-
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+    <section
+      id="projects"
+      className="py-24 bg-slate-50 dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800/80"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           className="text-center max-w-2xl mx-auto mb-10"
         >
-          <span className="inline-block text-xs font-mono-tech uppercase tracking-[0.22em] text-sky-500 dark:text-sky-400 mb-3">
+          <span className="inline-block text-xs font-mono-tech uppercase tracking-[0.2em] text-blue-700 dark:text-blue-400 mb-3">
             Selected Work
           </span>
-          <h2 className="font-display text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white mb-4">
-            Featured <span className="text-gradient">Projects</span>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-3">
+            Featured Projects
           </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
-            Production platforms, enterprise SAP &amp; payment integrations, AI pipelines, and full-stack builds. Click any card for the full breakdown.
+          <p className="text-slate-600 dark:text-slate-400 text-base">
+            Production platforms, enterprise SAP &amp; payment integrations, AI workflows, and full-stack applications.
           </p>
         </motion.div>
 
-        {/* Controls: Category Pills + Search */}
+        {/* Controls */}
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-10">
           <div className="flex flex-wrap gap-2">
             {categories.map((cat) => (
@@ -68,10 +69,10 @@ export default function ProjectsSection({ projects = [] }) {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition border ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold transition border ${
                   category === cat
-                    ? "bg-gradient-to-r from-sky-500 to-indigo-500 text-white border-transparent shadow-lg shadow-sky-500/25"
-                    : "glass-panel text-slate-700 dark:text-slate-300 hover:border-sky-500/40"
+                    ? "bg-slate-900 dark:bg-blue-600 text-white border-slate-900 dark:border-blue-600"
+                    : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-400"
                 }`}
               >
                 {cat}
@@ -86,99 +87,96 @@ export default function ProjectsSection({ projects = [] }) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search projects or stack..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-full glass-panel text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-500/60"
+              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
             />
           </div>
         </div>
 
-        {/* Projects 3D Grid */}
+        {/* Projects Grid */}
         {filtered.length === 0 ? (
-          <div className="glass-panel rounded-3xl p-12 text-center text-slate-500 dark:text-slate-400">
+          <div className="glass-panel rounded-2xl p-12 text-center text-slate-500">
             No projects match your current filter.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((project, idx) => (
               <motion.div
                 key={project._id || project.title}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ delay: (idx % 3) * 0.08 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ delay: (idx % 3) * 0.06 }}
                 className="h-full"
               >
                 <TiltCard3D
-                  maxTilt={8}
-                  className="h-full rounded-3xl cursor-pointer"
+                  maxTilt={5}
+                  className="h-full rounded-2xl cursor-pointer"
                   onClick={() => openModal(project)}
                 >
-                  <article className="glass-panel rounded-3xl overflow-hidden h-full flex flex-col group border hover:border-sky-500/40 transition-colors">
+                  <article className="glass-panel rounded-2xl overflow-hidden h-full flex flex-col group hover:border-blue-400 dark:hover:border-blue-600 transition-colors">
                     {/* Image */}
-                    <div className="relative h-52 overflow-hidden bg-slate-900">
+                    <div className="relative h-48 overflow-hidden bg-slate-200 dark:bg-slate-800">
                       <img
                         src={project.image || "/images/project-placeholder.png"}
                         alt={project.title}
                         loading="lazy"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent" />
-
-                      {/* Badges */}
-                      <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                         {project.featured ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/90 text-slate-950 shadow">
-                            <Sparkles className="w-3 h-3" />
+                          <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900/90 text-white">
                             Featured
                           </span>
                         ) : (
                           <span />
                         )}
-                        <span className="px-2.5 py-1 rounded-full text-[11px] font-mono-tech font-medium bg-slate-950/75 text-sky-300 border border-sky-400/30 backdrop-blur-md">
+                        <span className="px-2.5 py-1 rounded-md text-[11px] font-mono-tech font-medium bg-white/95 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
                           {project.category}
                         </span>
                       </div>
-
-                      {project.year && (
-                        <span className="absolute bottom-3 left-4 text-xs font-mono-tech text-slate-200">
-                          {project.year}
-                        </span>
-                      )}
                     </div>
 
                     {/* Content */}
                     <div className="p-6 flex flex-col flex-1">
-                      <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white leading-snug mb-2 group-hover:text-sky-500 dark:group-hover:text-sky-300 transition-colors">
-                        {project.title}
-                      </h3>
+                      <div className="flex items-start justify-between gap-2 mb-2">
+                        <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white leading-snug group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
+                          {project.title}
+                        </h3>
+                        {project.year && (
+                          <span className="text-xs font-mono-tech text-slate-400 shrink-0 pt-1">
+                            {project.year}
+                          </span>
+                        )}
+                      </div>
                       <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed mb-4">
                         {project.description}
                       </p>
 
                       {/* Tags */}
                       <div className="flex flex-wrap gap-1.5 mb-5 mt-auto">
-                        {(project.tags || []).slice(0, 5).map((tag) => (
+                        {(project.tags || []).slice(0, 4).map((tag) => (
                           <span
                             key={tag}
-                            className="px-2.5 py-0.5 rounded-full text-[11px] font-mono-tech bg-slate-200/70 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300"
+                            className="px-2.5 py-0.5 rounded-md text-[11px] font-mono-tech bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700"
                           >
                             {tag}
                           </span>
                         ))}
-                        {(project.tags || []).length > 5 && (
-                          <span className="px-2 py-0.5 rounded-full text-[11px] font-mono-tech text-slate-500">
-                            +{project.tags.length - 5}
+                        {(project.tags || []).length > 4 && (
+                          <span className="px-2 py-0.5 text-[11px] font-mono-tech text-slate-400">
+                            +{project.tags.length - 4}
                           </span>
                         )}
                       </div>
 
-                      {/* Footer Actions */}
-                      <div className="pt-3.5 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 dark:text-sky-400">
+                      {/* Footer */}
+                      <div className="pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 dark:text-blue-400">
                           View details
-                          <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                          <ArrowUpRight className="w-3.5 h-3.5" />
                         </span>
                         <div
-                          className="flex items-center gap-2"
+                          className="flex items-center gap-1.5"
                           onClick={(e) => e.stopPropagation()}
                         >
                           {project.githubUrl && (
@@ -187,7 +185,7 @@ export default function ProjectsSection({ projects = [] }) {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label="GitHub repository"
-                              className="p-2 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-sky-500 transition"
+                              className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition"
                             >
                               <FiGithub className="w-4 h-4" />
                             </a>
@@ -198,7 +196,7 @@ export default function ProjectsSection({ projects = [] }) {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label="Live Demo"
-                              className="p-2 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-sky-500 transition"
+                              className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-blue-600 transition"
                             >
                               <ExternalLink className="w-4 h-4" />
                             </a>
@@ -222,26 +220,25 @@ export default function ProjectsSection({ projects = [] }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 24 }}
+              initial={{ opacity: 0, scale: 0.96, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 24 }}
+              exit={{ opacity: 0, scale: 0.96, y: 16 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl rounded-3xl glass-panel border border-sky-500/30 shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
+              className="relative w-full max-w-3xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
             >
               <button
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close modal"
-                className="absolute top-4 right-4 z-20 p-2 rounded-full bg-slate-950/75 text-white hover:bg-slate-900 border border-white/20 transition"
+                className="absolute top-4 right-4 z-20 p-2 rounded-full bg-slate-900/75 text-white hover:bg-slate-900 transition"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              {/* Gallery Banner */}
-              <div className="relative h-56 sm:h-72 bg-slate-950 shrink-0">
+              <div className="relative h-56 sm:h-72 bg-slate-200 dark:bg-slate-800 shrink-0">
                 <img
                   src={activeImages[galleryIdx] || "/images/project-placeholder.png"}
                   alt={selected.title}
@@ -254,33 +251,31 @@ export default function ProjectsSection({ projects = [] }) {
                       onClick={() =>
                         setGalleryIdx((i) => (i - 1 + activeImages.length) % activeImages.length)
                       }
-                      className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-950/70 text-white hover:bg-sky-500 transition"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/70 text-white"
                     >
                       <ChevronLeft className="w-5 h-5" />
                     </button>
                     <button
                       type="button"
                       onClick={() => setGalleryIdx((i) => (i + 1) % activeImages.length)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-950/70 text-white hover:bg-sky-500 transition"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/70 text-white"
                     >
                       <ChevronRight className="w-5 h-5" />
                     </button>
                   </>
                 )}
-                <div className="absolute bottom-3 left-4 flex gap-2">
-                  <span className="px-3 py-1 rounded-full text-xs font-mono-tech bg-sky-500 text-white">
+              </div>
+
+              <div className="p-6 sm:p-8 overflow-y-auto space-y-5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-1 rounded-md text-xs font-mono-tech bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                     {selected.category}
                   </span>
                   {selected.year && (
-                    <span className="px-3 py-1 rounded-full text-xs font-mono-tech bg-slate-950/75 text-slate-100">
-                      {selected.year}
-                    </span>
+                    <span className="text-xs font-mono-tech text-slate-500">{selected.year}</span>
                   )}
                 </div>
-              </div>
 
-              {/* Modal Body */}
-              <div className="p-6 sm:p-8 overflow-y-auto space-y-5">
                 <h3 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
                   {selected.title}
                 </h3>
@@ -294,7 +289,7 @@ export default function ProjectsSection({ projects = [] }) {
                     {selected.metrics.map((m) => (
                       <span
                         key={m}
-                        className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25"
+                        className="px-3 py-1 rounded-md text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
                       >
                         {m}
                       </span>
@@ -303,14 +298,14 @@ export default function ProjectsSection({ projects = [] }) {
                 )}
 
                 <div>
-                  <h4 className="text-xs font-mono-tech uppercase tracking-widest text-slate-500 mb-2.5">
+                  <h4 className="text-xs font-mono-tech uppercase tracking-wider text-slate-500 mb-2">
                     Tech Stack
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {(selected.tags || []).map((tag) => (
                       <span
                         key={tag}
-                        className="px-3 py-1 rounded-full text-xs font-mono-tech bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20"
+                        className="px-3 py-1 rounded-md text-xs font-mono-tech bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
                       >
                         {tag}
                       </span>
@@ -324,7 +319,7 @@ export default function ProjectsSection({ projects = [] }) {
                       href={selected.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 text-white text-sm font-semibold shadow-lg shadow-sky-500/25"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 dark:bg-blue-600 text-white text-sm font-semibold"
                     >
                       <ExternalLink className="w-4 h-4" />
                       Live Demo
@@ -335,7 +330,7 @@ export default function ProjectsSection({ projects = [] }) {
                       href={selected.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-panel text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-sky-500/50"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-blue-500"
                     >
                       <FiGithub className="w-4 h-4" />
                       View Source Code
