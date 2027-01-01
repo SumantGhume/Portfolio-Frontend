@@ -131,16 +131,16 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 dark:bg-[#050816] text-slate-900 dark:text-slate-100 flex">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 flex">
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 glass-panel border-r border-slate-200 dark:border-slate-800/80 flex flex-col transition-transform duration-300 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 glass-panel border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-300 lg:static lg:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="p-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800/80">
+        <div className="p-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
           <div>
-            <div className="font-display font-bold text-lg text-gradient">Portfolio CMS</div>
+            <div className="font-display font-bold text-lg text-slate-900 dark:text-white">Portfolio CMS</div>
             <div className="text-[11px] font-mono-tech text-slate-500 truncate">{user.email}</div>
           </div>
           <button
@@ -164,10 +164,10 @@ export default function AdminPage() {
                   setTab(item.id);
                   setSidebarOpen(false);
                 }}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition ${
                   active
-                    ? "bg-gradient-to-r from-sky-500 to-indigo-500 text-white shadow-lg shadow-sky-500/20"
-                    : "text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/60"
+                    ? "bg-slate-900 dark:bg-blue-600 text-white"
+                    : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
                 }`}
               >
                 <span className="flex items-center gap-3">
@@ -252,18 +252,18 @@ export default function AdminPage() {
                 <div className="space-y-8">
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                     {[
-                      { label: "Projects", value: stats.projects ?? 0, tab: "projects", color: "text-sky-500" },
-                      { label: "Skill Categories", value: stats.skillCategories ?? 0, tab: "skills", color: "text-indigo-500" },
-                      { label: "Languages & Tech", value: stats.techItems ?? 0, tab: "tech", color: "text-purple-500" },
-                      { label: "Unread Messages", value: stats.unreadMessages ?? 0, tab: "messages", color: "text-emerald-500" },
+                      { label: "Projects", value: stats.projects ?? 0, tab: "projects" },
+                      { label: "Skill Categories", value: stats.skillCategories ?? 0, tab: "skills" },
+                      { label: "Languages & Tech", value: stats.techItems ?? 0, tab: "tech" },
+                      { label: "Unread Messages", value: stats.unreadMessages ?? 0, tab: "messages" },
                     ].map((card) => (
                       <button
                         key={card.label}
                         type="button"
                         onClick={() => setTab(card.tab)}
-                        className="glass-panel rounded-2xl p-5 text-left hover:border-sky-500/40 transition"
+                        className="glass-panel rounded-xl p-5 text-left hover:border-blue-400 transition"
                       >
-                        <div className={`font-display text-3xl font-bold ${card.color}`}>
+                        <div className="font-display text-3xl font-bold text-slate-900 dark:text-white">
                           {card.value}
                         </div>
                         <div className="text-sm text-slate-500 dark:text-slate-400 mt-1">
@@ -273,19 +273,19 @@ export default function AdminPage() {
                     ))}
                   </div>
 
-                  <div className="glass-panel rounded-2xl p-6 space-y-4">
+                  <div className="glass-panel rounded-xl p-6 space-y-4">
                     <h3 className="font-display font-bold text-lg">Quick Actions</h3>
                     <div className="flex flex-wrap gap-3">
-                      <button onClick={() => setTab("projects")} className="px-4 py-2 rounded-xl bg-sky-500 text-white text-sm font-semibold">
+                      <button onClick={() => setTab("projects")} className="px-4 py-2 rounded-lg bg-slate-900 dark:bg-blue-600 text-white text-sm font-semibold">
                         Manage Projects &amp; Images
                       </button>
-                      <button onClick={() => setTab("tech")} className="px-4 py-2 rounded-xl bg-indigo-500 text-white text-sm font-semibold">
+                      <button onClick={() => setTab("tech")} className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:border-blue-500">
                         Add Languages / Tools
                       </button>
-                      <button onClick={() => setTab("skills")} className="px-4 py-2 rounded-xl bg-purple-500 text-white text-sm font-semibold">
+                      <button onClick={() => setTab("skills")} className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:border-blue-500">
                         Edit Skills
                       </button>
-                      <button onClick={handleSeedMissing} className="px-4 py-2 rounded-xl glass-panel text-sm font-medium">
+                      <button onClick={handleSeedMissing} className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-medium">
                         Fill Empty Defaults
                       </button>
                     </div>

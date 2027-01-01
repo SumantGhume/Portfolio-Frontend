@@ -21,7 +21,6 @@ export default function HomePage() {
         const payload = res.data?.data;
         if (!active || !payload) return;
 
-        // Only replace sections that have real DB records so preview stays rich
         const hasAnyData =
           payload.profile ||
           payload.projects?.length > 0 ||
@@ -48,7 +47,6 @@ export default function HomePage() {
           setIsLiveDb(true);
         }
       } catch {
-        // Gracefully keep fallback portfolio data when backend/DB isn't configured yet
         setIsLiveDb(false);
       }
     }
@@ -59,7 +57,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#050816] text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-200">
       <Navbar brandName={data.profile.brandName} />
       <main>
         <HeroSection profile={data.profile} />
@@ -73,18 +71,17 @@ export default function HomePage() {
       </main>
       <Footer profile={data.profile} />
 
-      {/* Subtle DB connection status dot (bottom-left) */}
       <div
         title={
           isLiveDb
             ? "Connected to live MongoDB portfolio API"
-            : "Displaying local preview data — connect MongoDB & seed to switch live"
+            : "Displaying local preview data"
         }
-        className="fixed bottom-4 left-4 z-30 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel text-[11px] font-mono-tech text-slate-500 dark:text-slate-400"
+        className="fixed bottom-4 left-4 z-30 hidden sm:flex items-center gap-2 px-3 py-1 rounded-full glass-panel text-[11px] font-mono-tech text-slate-500 dark:text-slate-400"
       >
         <span
-          className={`w-2 h-2 rounded-full ${
-            isLiveDb ? "bg-emerald-500" : "bg-amber-400"
+          className={`w-1.5 h-1.5 rounded-full ${
+            isLiveDb ? "bg-emerald-600 dark:bg-emerald-400" : "bg-amber-500"
           }`}
         />
         {isLiveDb ? "Live DB" : "Preview Mode"}
