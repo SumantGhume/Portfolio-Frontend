@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 export default function TiltCard3D({
   children,
   className = "",
-  maxTilt = 9,
+  maxTilt = 6,
   glare = true,
   onClick,
 }) {
@@ -28,7 +28,7 @@ export default function TiltCard3D({
     setTransform(
       `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(
         2
-      )}deg) scale3d(1.015, 1.015, 1.015)`
+      )}deg) scale3d(1.01, 1.01, 1.01)`
     );
     setGlarePos({
       x: (x / rect.width) * 100,
@@ -56,8 +56,8 @@ export default function TiltCard3D({
         <div
           className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 z-20"
           style={{
-            opacity: glarePos.opacity * 0.22,
-            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(56,189,248,0.85), rgba(99,102,241,0.2) 38%, transparent 70%)`,
+            opacity: glarePos.opacity * 0.09,
+            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(37,99,235,0.6), transparent 60%)`,
           }}
         />
       )}

@@ -28,19 +28,18 @@ function TechCloud({ items, onSelect, selectedId, isDark }) {
 
   const nodes = useMemo(() => {
     const safeItems = items.slice(0, 32);
-    const pts = fibonacciSpherePositions(safeItems.length || 1, 3.05);
+    const pts = fibonacciSpherePositions(safeItems.length || 1, 3.0);
     return safeItems.map((item, idx) => ({
       item,
       position: pts[idx],
     }));
   }, [items]);
 
-  // Subtle connecting lines between nearby nodes
   const lineGeometry = useMemo(() => {
     const vertices = [];
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
-        if (nodes[i].position.distanceTo(nodes[j].position) < 2.25) {
+        if (nodes[i].position.distanceTo(nodes[j].position) < 2.2) {
           vertices.push(
             nodes[i].position.x,
             nodes[i].position.y,
@@ -59,34 +58,30 @@ function TechCloud({ items, onSelect, selectedId, isDark }) {
 
   useFrame((_, delta) => {
     if (groupRef.current && !hoveredId) {
-      groupRef.current.rotation.y += delta * 0.12;
-      groupRef.current.rotation.x += delta * 0.02;
+      groupRef.current.rotation.y += delta * 0.1;
     }
   });
 
   return (
     <group ref={groupRef}>
-      {/* Central wireframe sphere */}
       <mesh>
-        <sphereGeometry args={[2.1, 20, 20]} />
+        <sphereGeometry args={[2.0, 20, 20]} />
         <meshBasicMaterial
-          color={isDark ? "#38bdf8" : "#6366f1"}
+          color={isDark ? "#64748b" : "#94a3b8"}
           wireframe
           transparent
-          opacity={isDark ? 0.08 : 0.06}
+          opacity={isDark ? 0.12 : 0.16}
         />
       </mesh>
 
-      {/* Constellation edges */}
       <lineSegments geometry={lineGeometry}>
         <lineBasicMaterial
-          color={isDark ? "#6366f1" : "#4f46e5"}
+          color={isDark ? "#64748b" : "#94a3b8"}
           transparent
-          opacity={isDark ? 0.28 : 0.18}
+          opacity={isDark ? 0.25 : 0.35}
         />
       </lineSegments>
 
-      {/* Interactive Tech Nodes */}
       {nodes.map(({ item, position }, idx) => {
         const id = item._id || item.name || idx;
         const isActive = hoveredId === id || selectedId === id;
@@ -103,42 +98,30 @@ function TechCloud({ items, onSelect, selectedId, isDark }) {
                 document.body.style.cursor = "auto";
               }}
               onClick={() => onSelect?.(item)}
-              scale={isActive ? 1.7 : 1}
+              scale={isActive ? 1.5 : 1}
             >
-              <sphereGeometry args={[0.1, 16, 16]} />
+              <sphereGeometry args={[0.085, 16, 16]} />
               <meshStandardMaterial
-                color={item.color || "#38bdf8"}
-                emissive={item.color || "#38bdf8"}
-                emissiveIntensity={isActive ? 1.8 : 0.8}
-                roughness={0.2}
+                color={isActive ? "#2563eb" : isDark ? "#60a5fa" : "#334155"}
+                roughness={0.35}
+                metalness={0.4}
               />
             </mesh>
 
-            <Html
-              center
-              distanceFactor={10}
-              style={{ pointerEvents: "auto" }}
-            >
+            <Html center distanceFactor={10} style={{ pointerEvents: "auto" }}>
               <button
                 type="button"
                 onMouseEnter={() => setHoveredId(id)}
                 onMouseLeave={() => setHoveredId(null)}
                 onClick={() => onSelect?.(item)}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-mono-tech font-medium whitespace-nowrap border backdrop-blur-md transition-all duration-200 select-none ${
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-mono-tech font-medium whitespace-nowrap border transition-all duration-150 select-none ${
                   isActive
-                    ? "scale-110 bg-sky-500 text-white border-sky-300 shadow-lg shadow-sky-500/40"
+                    ? "scale-105 bg-blue-600 text-white border-blue-600 shadow-md"
                     : isDark
-                    ? "bg-slate-950/80 text-slate-200 border-slate-700/80 hover:border-sky-400"
-                    : "bg-white/90 text-slate-800 border-slate-300 hover:border-sky-500 shadow-sm"
+                    ? "bg-slate-800/95 text-slate-100 border-slate-600 hover:border-blue-400"
+                    : "bg-white/95 text-slate-800 border-slate-300 hover:border-blue-500 shadow-sm"
                 }`}
-                style={{
-                  boxShadow: isActive ? `0 0 18px ${item.color || "#38bdf8"}80` : undefined,
-                }}
               >
-                <span
-                  className="inline-block w-1.5 h-1.5 rounded-full mr-1.5 align-middle"
-                  style={{ backgroundColor: item.color || "#38bdf8" }}
-                />
                 {item.name}
               </button>
             </Html>
@@ -155,7 +138,7 @@ function ConstellationFallback({ items }) {
       {items.map((item) => (
         <span
           key={item._id || item.name}
-          className="px-3.5 py-1.5 rounded-full text-xs font-mono-tech border border-slate-700/60 bg-slate-900/60 text-slate-200"
+          className="px-3.5 py-1.5 rounded-lg text-xs font-mono-tech border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200"
         >
           {item.name}
         </span>
@@ -164,41 +147,32 @@ function ConstellationFallback({ items }) {
   );
 }
 
-export default function SkillsConstellation3D({ items = [], isDark = true }) {
+export default function SkillsConstellation3D({ items = [], isDark = false }) {
   const [selected, setSelected] = useState(null);
 
   return (
-    <div className="relative w-full h-[460px] sm:h-[520px] rounded-3xl glass-panel overflow-hidden">
+    <div className="relative w-full h-[440px] sm:h-[500px] rounded-2xl glass-panel overflow-hidden">
       <div className="absolute top-4 left-5 z-10 pointer-events-none">
-        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase tracking-wider bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-500/25">
-          Interactive 3D • Drag to Rotate
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-[11px] font-mono-tech uppercase tracking-wider bg-slate-100 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+          Interactive 3D · Drag to Rotate
         </span>
       </div>
 
       {selected && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 px-5 py-3 rounded-2xl glass-panel border border-sky-500/30 shadow-2xl flex items-center gap-4 max-w-[92%]">
-          <span
-            className="w-3.5 h-3.5 rounded-full shrink-0"
-            style={{
-              backgroundColor: selected.color || "#38bdf8",
-              boxShadow: `0 0 12px ${selected.color || "#38bdf8"}`,
-            }}
-          />
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 px-5 py-3 rounded-xl glass-panel shadow-lg flex items-center gap-4 max-w-[92%]">
+          <span className="w-2.5 h-2.5 rounded-full shrink-0 bg-blue-600 dark:bg-blue-400" />
           <div className="min-w-0">
             <div className="font-display font-semibold text-sm text-slate-900 dark:text-white truncate">
               {selected.name}
             </div>
             <div className="text-xs text-slate-500 dark:text-slate-400">
-              {selected.group} • Proficiency {selected.proficiency || 80}%
+              {selected.group} · Proficiency {selected.proficiency || 80}%
             </div>
           </div>
-          <div className="w-20 h-1.5 rounded-full bg-slate-300/60 dark:bg-slate-800 overflow-hidden shrink-0">
+          <div className="w-20 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden shrink-0">
             <div
-              className="h-full rounded-full"
-              style={{
-                width: `${selected.proficiency || 80}%`,
-                backgroundColor: selected.color || "#38bdf8",
-              }}
+              className="h-full rounded-full bg-blue-600 dark:bg-blue-400"
+              style={{ width: `${selected.proficiency || 80}%` }}
             />
           </div>
         </div>
@@ -206,13 +180,12 @@ export default function SkillsConstellation3D({ items = [], isDark = true }) {
 
       <ErrorBoundary fallback={<ConstellationFallback items={items} />}>
         <Canvas
-          camera={{ position: [0, 0, 8.2], fov: 45 }}
+          camera={{ position: [0, 0, 8.2], fov: 44 }}
           dpr={[1, 2]}
           gl={{ antialias: true, alpha: true }}
         >
-          <ambientLight intensity={0.8} />
-          <pointLight position={[8, 8, 8]} intensity={1.2} color="#38bdf8" />
-          <pointLight position={[-8, -6, -6]} intensity={0.8} color="#c084fc" />
+          <ambientLight intensity={0.9} />
+          <directionalLight position={[6, 6, 6]} intensity={0.9} />
           <TechCloud
             items={items}
             selectedId={selected?._id || selected?.name}

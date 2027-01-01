@@ -40,10 +40,10 @@ export function ToastProvider({ children }) {
                 : CheckCircle2;
             const accent =
               t.type === "error"
-                ? "border-rose-500/40 bg-rose-500/15 text-rose-200"
+                ? "border-rose-200 dark:border-rose-800 bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-300"
                 : t.type === "info"
-                ? "border-sky-500/40 bg-sky-500/15 text-sky-200"
-                : "border-emerald-500/40 bg-emerald-500/15 text-emerald-200";
+                ? "border-blue-200 dark:border-blue-800 bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300"
+                : "border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300";
             return (
               <motion.div
                 key={t.id}
