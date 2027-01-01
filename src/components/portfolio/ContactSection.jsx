@@ -29,9 +29,9 @@ export default function ContactSection({ profile }) {
   return (
     <section
       id="contact"
-      className="py-24 bg-[#fffbf7] dark:bg-[#0b1120] bg-theme-grid border-t border-orange-100 dark:border-slate-800/80 relative overflow-hidden"
+      className="py-24 bg-[#fafaf9] dark:bg-[#0b1222] bg-theme-grid border-t border-stone-200/80 dark:border-slate-800/80 relative overflow-hidden"
     >
-      <div className="pointer-events-none absolute -bottom-24 left-1/4 w-[420px] h-[420px] rounded-full bg-orange-200/35 dark:bg-slate-200/8 blur-[110px]" />
+      <div className="pointer-events-none absolute -bottom-24 left-1/4 w-[420px] h-[420px] rounded-full bg-teal-200/25 dark:bg-sky-500/10 blur-[110px]" />
 
       <div className="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
         <motion.div
@@ -227,21 +227,21 @@ export default function ContactSection({ profile }) {
             </div>
 
             {profile.availableForWork && (
-              <div className="rounded-3xl p-6 bg-gradient-to-br from-orange-500 to-orange-600 dark:from-slate-800 dark:to-slate-900 border border-orange-400/50 dark:border-slate-500/40 text-white space-y-3 shadow-xl shadow-orange-500/20 dark:shadow-slate-200/5">
+              <div className="rounded-3xl p-6 bg-gradient-to-br from-teal-600 to-emerald-600 dark:from-sky-600 dark:to-indigo-600 border border-white/15 text-white space-y-3 shadow-xl shadow-teal-600/20 dark:shadow-indigo-600/25">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-white dark:bg-slate-200 animate-pulse" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white animate-pulse" />
                   <span className="font-display font-bold text-base">
                     {profile.availabilityTitle || "Available for work"}
                   </span>
                 </div>
-                <p className="text-sm text-orange-50 dark:text-slate-300 leading-relaxed">
+                <p className="text-sm text-teal-50 dark:text-sky-50 leading-relaxed">
                   {profile.availabilityText}
                 </p>
                 <a
                   href={profile.calendlyUrl || `mailto:${profile.email}`}
                   target={(profile.calendlyUrl || "").startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-slate-100 text-orange-600 dark:text-slate-900 text-xs font-bold hover:scale-105 transition"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-teal-700 dark:text-indigo-700 text-xs font-bold hover:scale-105 transition"
                 >
                   <Calendar className="w-3.5 h-3.5" />
                   Schedule a Call

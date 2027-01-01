@@ -24,9 +24,9 @@ export default function AboutSection({ profile, experiences = [] }) {
   return (
     <section
       id="about"
-      className="py-24 bg-white dark:bg-[#0f172a] border-t border-orange-100 dark:border-slate-800/80 relative overflow-hidden"
+      className="py-24 bg-white dark:bg-[#0f172a] border-t border-stone-200/80 dark:border-slate-800/80 relative overflow-hidden"
     >
-      <div className="pointer-events-none absolute bottom-16 right-0 w-96 h-96 rounded-full bg-orange-200/25 dark:bg-slate-200/6 blur-[110px]" />
+      <div className="pointer-events-none absolute bottom-16 right-0 w-96 h-96 rounded-full bg-teal-200/20 dark:bg-indigo-500/10 blur-[110px]" />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
         <motion.div
@@ -90,7 +90,7 @@ export default function AboutSection({ profile, experiences = [] }) {
 
         {/* Vertical Timeline */}
         <div className="max-w-4xl mx-auto relative">
-          <div className="absolute left-4 sm:left-6 top-2 bottom-2 w-0.5 bg-gradient-to-b from-orange-500 via-orange-300 to-orange-100 dark:from-slate-200 dark:via-slate-500 dark:to-slate-800" />
+          <div className="absolute left-4 sm:left-6 top-2 bottom-2 w-0.5 bg-gradient-to-b from-orange-500 via-teal-500 to-blue-500 dark:from-sky-400 dark:via-indigo-400 dark:to-emerald-400" />
 
           <div className="space-y-6">
             {filtered.map((item) => (

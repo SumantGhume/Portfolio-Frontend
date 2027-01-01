@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Float, RoundedBox, Sparkles } from "@react-three/drei";
+import {
+  ContactShadows,
+  Float,
+  OrbitControls,
+  RoundedBox,
+  Sparkles,
+} from "@react-three/drei";
 import * as THREE from "three";
 import { ErrorBoundary } from "../ui/ErrorBoundary";
 
@@ -10,22 +16,16 @@ function createCodeScreenTexture(isDark) {
   canvas.height = 640;
   const ctx = canvas.getContext("2d");
 
-  const accent = isDark ? "#e2e8f0" : "#f97316";
-  const accentSoft = isDark ? "#bae6fd" : "#fdba74";
-  const statusBg = isDark ? "#1e293b" : "#ea580c";
-  const statusText = isDark ? "#f1f5f9" : "#ffffff";
-
-  // Clean IDE canvas
-  ctx.fillStyle = isDark ? "#0b1120" : "#1c1917";
+  // Crisp dark IDE canvas (looks sleek in both light & dark modes)
+  ctx.fillStyle = isDark ? "#0b1222" : "#111827";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   // Top tab bar
-  ctx.fillStyle = isDark ? "#131c31" : "#292524";
+  ctx.fillStyle = isDark ? "#131f38" : "#1f2937";
   ctx.fillRect(0, 0, canvas.width, 52);
 
-  // Window dots
-  const dots = isDark ? ["#94a3b8", "#cbd5e1", "#f8fafc"] : ["#fb923c", "#fbbf24", "#34d399"];
-  dots.forEach((c, i) => {
+  // Colorful window dots
+  ["#fb7185", "#fbbf24", "#34d399"].forEach((c, i) => {
     ctx.beginPath();
     ctx.arc(30 + i * 24, 26, 7, 0, Math.PI * 2);
     ctx.fillStyle = c;
@@ -33,10 +33,10 @@ function createCodeScreenTexture(isDark) {
   });
 
   // Active tab
-  ctx.fillStyle = isDark ? "#0b1120" : "#1c1917";
+  ctx.fillStyle = isDark ? "#0b1222" : "#111827";
   ctx.fillRect(118, 10, 196, 42);
-  ctx.fillStyle = accent;
-  ctx.fillRect(118, 10, 196, 3.5);
+  ctx.fillStyle = isDark ? "#38bdf8" : "#f97316";
+  ctx.fillRect(118, 10, 196, 4);
   ctx.font = "600 18px 'JetBrains Mono', monospace";
   ctx.fillStyle = "#f8fafc";
   ctx.fillText("server.js", 150, 37);
@@ -45,76 +45,86 @@ function createCodeScreenTexture(isDark) {
   ctx.fillText("App.jsx", 342, 37);
   ctx.fillText("schema.js", 468, 37);
 
-  // Sidebar rail
-  ctx.fillStyle = isDark ? "#0f172a" : "#242120";
+  // Left icon rail
+  ctx.fillStyle = isDark ? "#0e172a" : "#172030";
   ctx.fillRect(0, 52, 62, 538);
-  for (let i = 0; i < 5; i++) {
-    ctx.fillStyle = i === 0 ? accent : "#57534e";
+  const railColors = ["#38bdf8", "#34d399", "#fbbf24", "#a78bfa", "#64748b"];
+  railColors.forEach((c, i) => {
+    ctx.fillStyle = c;
+    ctx.globalAlpha = i === 0 ? 1 : 0.45;
     ctx.fillRect(20, 82 + i * 48, 22, 22);
-  }
+  });
+  ctx.globalAlpha = 1;
 
+  // Rich colorful syntax highlighting
   const lines = [
     [
-      { text: "import", color: accentSoft },
-      { text: " express ", color: "#f8fafc" },
-      { text: "from", color: accentSoft },
-      { text: " 'express'", color: isDark ? "#cbd5e1" : "#fed7aa" },
+      { text: "import", color: "#c084fc" },
+      { text: " express ", color: "#e2e8f0" },
+      { text: "from", color: "#c084fc" },
+      { text: " 'express'", color: "#6ee7b7" },
       { text: ";", color: "#94a3b8" },
     ],
     [
-      { text: "import", color: accentSoft },
-      { text: " { connectDB } ", color: "#f8fafc" },
-      { text: "from", color: accentSoft },
-      { text: " './config/db'", color: isDark ? "#cbd5e1" : "#fed7aa" },
+      { text: "import", color: "#c084fc" },
+      { text: " { connectDB } ", color: "#e2e8f0" },
+      { text: "from", color: "#c084fc" },
+      { text: " './config/db'", color: "#6ee7b7" },
       { text: ";", color: "#94a3b8" },
     ],
-    [{ text: "", color: "#f8fafc" }],
-    [{ text: "// High-energy MERN & Enterprise APIs", color: "#78716c" }],
+    [{ text: "", color: "#e2e8f0" }],
+    [{ text: "// MERN · SAP CPI · Gemini AI Pipelines", color: "#64748b" }],
     [
-      { text: "const", color: accentSoft },
-      { text: " app = express();", color: "#f8fafc" },
+      { text: "const", color: "#38bdf8" },
+      { text: " app = ", color: "#e2e8f0" },
+      { text: "express", color: "#fbbf24" },
+      { text: "();", color: "#e2e8f0" },
     ],
     [
-      { text: "await", color: accentSoft },
-      { text: " connectDB();", color: "#f8fafc" },
+      { text: "await", color: "#c084fc" },
+      { text: " connectDB();", color: "#7dd3fc" },
     ],
-    [{ text: "", color: "#f8fafc" }],
+    [{ text: "", color: "#e2e8f0" }],
     [
-      { text: "app.get(", color: "#f8fafc" },
-      { text: "'/api/portfolio'", color: accent },
+      { text: "app.", color: "#e2e8f0" },
+      { text: "get", color: "#fbbf24" },
+      { text: "(", color: "#e2e8f0" },
+      { text: "'/api/portfolio'", color: "#fb923c" },
       { text: ", ", color: "#94a3b8" },
-      { text: "async", color: accentSoft },
-      { text: " (req, res) => {", color: "#f8fafc" },
+      { text: "async", color: "#c084fc" },
+      { text: " (req, res) => {", color: "#e2e8f0" },
     ],
     [
-      { text: "  const", color: accentSoft },
-      { text: " data = ", color: "#f8fafc" },
-      { text: "await", color: accentSoft },
-      { text: " Portfolio.loadAll();", color: "#e2e8f0" },
+      { text: "  const", color: "#38bdf8" },
+      { text: " data = ", color: "#e2e8f0" },
+      { text: "await", color: "#c084fc" },
+      { text: " Portfolio.loadAll();", color: "#7dd3fc" },
     ],
     [
-      { text: "  return", color: accentSoft },
-      { text: " res.status(", color: "#f8fafc" },
-      { text: "200", color: accent },
-      { text: ").json({ success: ", color: "#f8fafc" },
-      { text: "true", color: accentSoft },
-      { text: ", data });", color: "#f8fafc" },
+      { text: "  return", color: "#c084fc" },
+      { text: " res.status(", color: "#e2e8f0" },
+      { text: "200", color: "#34d399" },
+      { text: ").json({ ok: ", color: "#e2e8f0" },
+      { text: "true", color: "#38bdf8" },
+      { text: ", data });", color: "#e2e8f0" },
     ],
-    [{ text: "});", color: "#f8fafc" }],
-    [{ text: "", color: "#f8fafc" }],
+    [{ text: "});", color: "#e2e8f0" }],
+    [{ text: "", color: "#e2e8f0" }],
     [
-      { text: "app.listen(", color: "#f8fafc" },
-      { text: "5000", color: accent },
-      { text: ", () => console.log(", color: "#f8fafc" },
-      { text: "'Live'", color: accentSoft },
-      { text: "));", color: "#f8fafc" },
+      { text: "app.", color: "#e2e8f0" },
+      { text: "listen", color: "#fbbf24" },
+      { text: "(", color: "#e2e8f0" },
+      { text: "5000", color: "#34d399" },
+      { text: ", () => console.log(", color: "#e2e8f0" },
+      { text: "'Live 🚀'", color: "#6ee7b7" },
+      { text: "));", color: "#e2e8f0" },
     ],
   ];
 
   ctx.font = "500 22px 'JetBrains Mono', monospace";
   lines.forEach((tokens, idx) => {
     const y = 104 + idx * 31;
-    ctx.fillStyle = "#57534e";
+    ctx.fillStyle = "#475569";
     ctx.fillText(String(idx + 1).padStart(2, " "), 78, y);
     let x = 128;
     tokens.forEach((tok) => {
@@ -125,22 +135,22 @@ function createCodeScreenTexture(isDark) {
   });
 
   // Terminal panel
-  ctx.fillStyle = isDark ? "#1e293b" : "#292524";
+  ctx.fillStyle = "#1e293b";
   ctx.fillRect(62, 505, 962, 3);
-  ctx.fillStyle = isDark ? "#080d19" : "#171412";
+  ctx.fillStyle = "#090f1d";
   ctx.fillRect(62, 508, 962, 82);
 
-  ctx.font = "500 18px 'JetBrains Mono', monospace";
-  ctx.fillStyle = "#a8a29e";
+  ctx.font = "600 18px 'JetBrains Mono', monospace";
+  ctx.fillStyle = "#94a3b8";
   ctx.fillText("TERMINAL", 88, 536);
-  ctx.fillStyle = isDark ? "#bae6fd" : "#fdba74";
+  ctx.fillStyle = "#34d399";
   ctx.fillText("✓ MongoDB connected   ·   API healthy   ·   0 errors", 88, 568);
 
-  // Bottom status bar
-  ctx.fillStyle = statusBg;
+  // Colorful status bar
+  ctx.fillStyle = isDark ? "#312e81" : "#ea580c";
   ctx.fillRect(0, 590, canvas.width, 50);
   ctx.font = "600 17px 'JetBrains Mono', monospace";
-  ctx.fillStyle = statusText;
+  ctx.fillStyle = "#ffffff";
   ctx.fillText("Live Branch  ·  MERN + SAP CPI  ·  UTF-8", 28, 622);
   ctx.fillText("Ln 13, Col 42", 855, 622);
 
@@ -150,30 +160,30 @@ function createCodeScreenTexture(isDark) {
   return texture;
 }
 
-function createBadgeTexture(label, sublabel, isDark = false) {
+function createBadgeTexture(label, sublabel, stripeColor, subColor, isDark = false) {
   const canvas = document.createElement("canvas");
   canvas.width = 512;
   canvas.height = 176;
   const ctx = canvas.getContext("2d");
 
-  ctx.fillStyle = isDark ? "#131c31" : "#ffffff";
+  ctx.fillStyle = isDark ? "#131f38" : "#ffffff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Top accent stripe
-  ctx.fillStyle = isDark ? "#e2e8f0" : "#f97316";
-  ctx.fillRect(0, 0, canvas.width, 12);
+  // Vibrant top bar
+  ctx.fillStyle = stripeColor;
+  ctx.fillRect(0, 0, canvas.width, 14);
 
-  // Subtle frame
-  ctx.strokeStyle = isDark ? "#334155" : "#fdba74";
+  // Clean border
+  ctx.strokeStyle = isDark ? "rgba(148,163,184,0.4)" : "#e2e8f0";
   ctx.lineWidth = 6;
   ctx.strokeRect(3, 3, canvas.width - 6, canvas.height - 6);
 
   ctx.font = "700 42px 'JetBrains Mono', monospace";
-  ctx.fillStyle = isDark ? "#f8fafc" : "#1c1917";
-  ctx.fillText(label, 38, 86);
+  ctx.fillStyle = isDark ? "#f8fafc" : "#0f172a";
+  ctx.fillText(label, 38, 88);
 
-  ctx.font = "500 26px 'Inter', sans-serif";
-  ctx.fillStyle = isDark ? "#94a3b8" : "#c2410c";
+  ctx.font = "600 25px 'Inter', sans-serif";
+  ctx.fillStyle = subColor;
   ctx.fillText(sublabel, 38, 134);
 
   const texture = new THREE.CanvasTexture(canvas);
@@ -182,15 +192,140 @@ function createBadgeTexture(label, sublabel, isDark = false) {
   return texture;
 }
 
+function DataPacket({ curve, color, speed = 0.35, offset = 0 }) {
+  const meshRef = useRef();
+
+  useFrame((state) => {
+    if (!meshRef.current) return;
+    const t = (state.clock.getElapsedTime() * speed + offset) % 1;
+    const point = curve.getPointAt(t);
+    meshRef.current.position.copy(point);
+  });
+
+  return (
+    <mesh ref={meshRef}>
+      <sphereGeometry args={[0.06, 14, 14]} />
+      <meshStandardMaterial
+        color="#ffffff"
+        emissive={color}
+        emissiveIntensity={2.0}
+        roughness={0.1}
+      />
+    </mesh>
+  );
+}
+
+function DataStreams({ isDark }) {
+  const { serverToLaptop, laptopToDb, lineGeo1, lineGeo2 } = useMemo(() => {
+    const c1 = new THREE.QuadraticBezierCurve3(
+      new THREE.Vector3(-1.95, 0.25, 0.45),
+      new THREE.Vector3(-1.25, 1.05, 0.85),
+      new THREE.Vector3(-0.35, 0.3, 0.25)
+    );
+    const c2 = new THREE.QuadraticBezierCurve3(
+      new THREE.Vector3(0.45, 0.35, 0.25),
+      new THREE.Vector3(1.25, 1.1, 0.85),
+      new THREE.Vector3(1.95, 0.42, 0.45)
+    );
+    const g1 = new THREE.BufferGeometry().setFromPoints(c1.getPoints(40));
+    const g2 = new THREE.BufferGeometry().setFromPoints(c2.getPoints(40));
+    return { serverToLaptop: c1, laptopToDb: c2, lineGeo1: g1, lineGeo2: g2 };
+  }, []);
+
+  return (
+    <group>
+      <line geometry={lineGeo1}>
+        <lineBasicMaterial
+          color={isDark ? "#38bdf8" : "#f97316"}
+          transparent
+          opacity={0.45}
+        />
+      </line>
+      <line geometry={lineGeo2}>
+        <lineBasicMaterial
+          color={isDark ? "#34d399" : "#0d9488"}
+          transparent
+          opacity={0.45}
+        />
+      </line>
+      <DataPacket curve={serverToLaptop} color="#f97316" speed={0.34} offset={0} />
+      <DataPacket curve={serverToLaptop} color="#38bdf8" speed={0.34} offset={0.5} />
+      <DataPacket curve={laptopToDb} color="#10b981" speed={0.38} offset={0.2} />
+      <DataPacket curve={laptopToDb} color="#818cf8" speed={0.38} offset={0.7} />
+    </group>
+  );
+}
+
+function OrbitingRingWithPulses({ isDark }) {
+  const ringRef = useRef();
+
+  useFrame((state) => {
+    if (!ringRef.current) return;
+    ringRef.current.rotation.z = state.clock.getElapsedTime() * 0.28;
+  });
+
+  const pulses = [
+    { angle: 0, color: "#f97316" },
+    { angle: Math.PI * 0.66, color: "#38bdf8" },
+    { angle: Math.PI * 1.33, color: "#10b981" },
+  ];
+
+  const radius = 2.42;
+
+  return (
+    <group rotation={[1.38, 0.14, 0]} position={[0, 0.72, -0.1]}>
+      <group ref={ringRef}>
+        <mesh>
+          <torusGeometry args={[radius, 0.011, 14, 100]} />
+          <meshStandardMaterial
+            color={isDark ? "#60a5fa" : "#94a3b8"}
+            emissive={isDark ? "#38bdf8" : "#0d9488"}
+            emissiveIntensity={isDark ? 0.55 : 0.2}
+            transparent
+            opacity={isDark ? 0.45 : 0.4}
+          />
+        </mesh>
+        {pulses.map((p, idx) => (
+          <mesh
+            key={idx}
+            position={[Math.cos(p.angle) * radius, Math.sin(p.angle) * radius, 0]}
+          >
+            <sphereGeometry args={[0.055, 14, 14]} />
+            <meshStandardMaterial
+              color="#ffffff"
+              emissive={p.color}
+              emissiveIntensity={1.6}
+            />
+          </mesh>
+        ))}
+      </group>
+    </group>
+  );
+}
+
 function DeveloperLaptop({ isDark }) {
   const groupRef = useRef();
   const screenTexture = useMemo(() => createCodeScreenTexture(isDark), [isDark]);
   const apiBadgeTex = useMemo(
-    () => createBadgeTexture("GET /api  200", "REST · OData · Webhooks", isDark),
+    () =>
+      createBadgeTexture(
+        "GET /api 200",
+        "REST · OData · Webhooks",
+        isDark ? "#38bdf8" : "#2563eb",
+        isDark ? "#7dd3fc" : "#1d4ed8",
+        isDark
+      ),
     [isDark]
   );
   const codeBadgeTex = useMemo(
-    () => createBadgeTexture("<FullStack />", "React · Node · MongoDB", isDark),
+    () =>
+      createBadgeTexture(
+        "<FullStack/>",
+        "React · Node · MongoDB",
+        isDark ? "#34d399" : "#0d9488",
+        isDark ? "#6ee7b7" : "#0f766e",
+        isDark
+      ),
     [isDark]
   );
 
@@ -205,178 +340,181 @@ function DeveloperLaptop({ isDark }) {
   useFrame((state) => {
     if (!groupRef.current) return;
     const t = state.clock.getElapsedTime();
-    const targetY = -0.3 + state.pointer.x * 0.3 + Math.sin(t * 0.5) * 0.08;
-    const targetX = 0.22 - state.pointer.y * 0.16;
-    groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetY, 0.06);
-    groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetX, 0.06);
+    const targetY = Math.sin(t * 0.4) * 0.1 + state.pointer.x * 0.18;
+    const targetX = 0.08 - state.pointer.y * 0.09;
+    groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetY, 0.05);
+    groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetX, 0.05);
   });
 
-  const chassisColor = isDark ? "#475569" : "#f1f5f9";
-  const keyColor = isDark ? "#0f172a" : "#292524";
-  const bezelColor = isDark ? "#0b1120" : "#1c1917";
-  const accentColor = isDark ? "#e2e8f0" : "#f97316";
-  const dbBodyColor = isDark ? "#334155" : "#fed7aa";
+  const chassisColor = isDark ? "#334155" : "#e2e8f0";
+  const keyColor = isDark ? "#0f172a" : "#1e293b";
+  const bezelColor = "#0f172a";
 
   const keys = useMemo(() => {
     const arr = [];
     for (let r = 0; r < 4; r++) {
       const cols = r === 3 ? 9 : 12;
       for (let c = 0; c < cols; c++) {
-        const x = -1.42 + (c * 2.84) / (cols - 1);
-        const z = -0.62 + r * 0.27;
-        arr.push([x, 0.088, z, r === 3 && c === 4 ? 0.62 : 0.19]);
+        const x = -1.35 + (c * 2.7) / (cols - 1);
+        const z = -0.58 + r * 0.255;
+        arr.push([x, 0.088, z, r === 3 && c === 4 ? 0.58 : 0.18]);
       }
     }
     return arr;
   }, []);
 
   return (
-    <group ref={groupRef} position={[0, -0.34, 0]} scale={0.94}>
-      <Float speed={1.6} rotationIntensity={0.05} floatIntensity={0.3}>
-        {/* Ambient Celestial Accent behind laptop (Moon in Dark Mode, Warm Sun Orb in Light Mode) */}
-        <mesh position={[1.9, 2.35, -2.1]}>
-          <sphereGeometry args={[isDark ? 0.52 : 0.42, 32, 32]} />
-          <meshStandardMaterial
-            color={isDark ? "#f8fafc" : "#fb923c"}
-            emissive={isDark ? "#cbd5e1" : "#f97316"}
-            emissiveIntensity={isDark ? 1.1 : 0.55}
-            roughness={isDark ? 0.5 : 0.35}
-          />
-        </mesh>
+    <group ref={groupRef} position={[0, -0.78, 0]} scale={1.06}>
+      <Float speed={1.4} rotationIntensity={0.04} floatIntensity={0.18}>
+        {/* Animated Orbital Ring & Data Pulses */}
+        <OrbitingRingWithPulses isDark={isDark} />
 
-        {/* Subtle Orbit Ring */}
-        <mesh position={[0, 1.0, -0.2]} rotation={[1.38, 0.18, 0]}>
-          <torusGeometry args={[2.95, 0.012, 16, 120]} />
-          <meshStandardMaterial
-            color={accentColor}
-            emissive={accentColor}
-            emissiveIntensity={isDark ? 0.55 : 0.3}
-            transparent
-            opacity={isDark ? 0.38 : 0.42}
-          />
-        </mesh>
+        {/* Live Animated API Data Streams */}
+        <DataStreams isDark={isDark} />
 
-        {/* Laptop Base Chassis */}
-        <group position={[0, 0, 0.45]}>
-          <RoundedBox args={[3.55, 0.14, 2.35]} radius={0.05} smoothness={4} castShadow receiveShadow>
-            <meshStandardMaterial color={chassisColor} metalness={0.62} roughness={0.28} />
+        {/* Laptop Base */}
+        <group position={[0, 0, 0.42]}>
+          <RoundedBox args={[3.35, 0.14, 2.2]} radius={0.05} smoothness={4} castShadow receiveShadow>
+            <meshStandardMaterial color={chassisColor} metalness={0.68} roughness={0.28} />
           </RoundedBox>
 
-          {/* Subtle recessed tray */}
-          <RoundedBox args={[3.16, 0.02, 1.24]} radius={0.02} smoothness={2} position={[0, 0.072, -0.22]}>
-            <meshStandardMaterial color={isDark ? "#1e293b" : "#e2e8f0"} metalness={0.2} roughness={0.6} />
+          <RoundedBox args={[2.98, 0.02, 1.18]} radius={0.02} smoothness={2} position={[0, 0.072, -0.2]}>
+            <meshStandardMaterial color={isDark ? "#1e293b" : "#cbd5e1"} metalness={0.2} roughness={0.6} />
           </RoundedBox>
 
-          {/* Keycaps */}
           {keys.map(([x, y, z, width], idx) => (
-            <RoundedBox key={idx} args={[width, 0.032, 0.18]} radius={0.008} smoothness={1} position={[x, y, z]}>
+            <RoundedBox key={idx} args={[width, 0.032, 0.17]} radius={0.008} smoothness={1} position={[x, y, z]}>
               <meshStandardMaterial color={keyColor} roughness={0.5} metalness={0.18} />
             </RoundedBox>
           ))}
 
           {/* Trackpad */}
-          <RoundedBox args={[1.1, 0.012, 0.62]} radius={0.02} smoothness={2} position={[0, 0.072, 0.72]}>
-            <meshStandardMaterial color={isDark ? "#334155" : "#cbd5e1"} metalness={0.45} roughness={0.32} />
+          <RoundedBox args={[1.05, 0.012, 0.58]} radius={0.02} smoothness={2} position={[0, 0.072, 0.68]}>
+            <meshStandardMaterial color={isDark ? "#334155" : "#cbd5e1"} metalness={0.5} roughness={0.3} />
           </RoundedBox>
 
-          {/* Hinge */}
-          <mesh position={[0, 0.09, -1.14]} rotation={[0, 0, Math.PI / 2]}>
-            <cylinderGeometry args={[0.055, 0.055, 2.6, 20]} />
-            <meshStandardMaterial color={accentColor} metalness={0.65} roughness={0.28} />
+          {/* Accent Hinge */}
+          <mesh position={[0, 0.09, -1.06]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.052, 0.052, 2.45, 20]} />
+            <meshStandardMaterial
+              color={isDark ? "#38bdf8" : "#f97316"}
+              metalness={0.65}
+              roughness={0.28}
+            />
           </mesh>
 
           {/* Screen Lid */}
-          <group position={[0, 0.09, -1.13]} rotation={[-0.24, 0, 0]}>
-            <RoundedBox args={[3.55, 2.28, 0.09]} radius={0.05} smoothness={4} position={[0, 1.14, 0]} castShadow>
-              <meshStandardMaterial color={chassisColor} metalness={0.68} roughness={0.25} />
+          <group position={[0, 0.09, -1.05]} rotation={[-0.22, 0, 0]}>
+            <RoundedBox args={[3.35, 2.15, 0.09]} radius={0.05} smoothness={4} position={[0, 1.075, 0]} castShadow>
+              <meshStandardMaterial color={chassisColor} metalness={0.72} roughness={0.26} />
             </RoundedBox>
 
-            <RoundedBox args={[3.41, 2.14, 0.02]} radius={0.03} smoothness={2} position={[0, 1.14, 0.044]}>
+            <RoundedBox args={[3.21, 2.01, 0.02]} radius={0.03} smoothness={2} position={[0, 1.075, 0.044]}>
               <meshStandardMaterial color={bezelColor} roughness={0.4} metalness={0.2} />
             </RoundedBox>
 
-            <mesh position={[0, 1.13, 0.058]}>
-              <planeGeometry args={[3.22, 1.98]} />
+            <mesh position={[0, 1.07, 0.058]}>
+              <planeGeometry args={[3.04, 1.86]} />
               <meshBasicMaterial map={screenTexture} toneMapped={false} />
             </mesh>
 
-            <mesh position={[0, 2.155, 0.058]}>
-              <circleGeometry args={[0.022, 16]} />
-              <meshBasicMaterial color={accentColor} />
+            <mesh position={[0, 2.03, 0.058]}>
+              <circleGeometry args={[0.02, 16]} />
+              <meshBasicMaterial color="#34d399" />
             </mesh>
           </group>
         </group>
 
-        {/* Floating API Status Card */}
-        <Float speed={2.2} rotationIntensity={0.08} floatIntensity={0.38}>
-          <group position={[2.24, 1.68, -0.35]} rotation={[0.05, -0.25, 0]}>
-            <RoundedBox args={[1.55, 0.54, 0.05]} radius={0.03} smoothness={2}>
-              <meshStandardMaterial color={isDark ? "#131c31" : "#ffffff"} roughness={0.3} metalness={0.12} />
+        {/* Top-Right Badge — comfortably framed inside canvas */}
+        <Float speed={2.1} rotationIntensity={0.06} floatIntensity={0.26}>
+          <group position={[1.92, 1.65, 0.12]} rotation={[0.04, -0.22, 0]}>
+            <RoundedBox args={[1.42, 0.49, 0.05]} radius={0.03} smoothness={2}>
+              <meshStandardMaterial color={isDark ? "#131f38" : "#ffffff"} roughness={0.3} metalness={0.12} />
             </RoundedBox>
             <mesh position={[0, 0, 0.028]}>
-              <planeGeometry args={[1.5, 0.5]} />
+              <planeGeometry args={[1.38, 0.46]} />
               <meshBasicMaterial map={apiBadgeTex} toneMapped={false} />
             </mesh>
           </group>
         </Float>
 
-        {/* Floating FullStack Badge */}
-        <Float speed={2.0} rotationIntensity={0.08} floatIntensity={0.35}>
-          <group position={[-2.2, 1.42, -0.15]} rotation={[0.04, 0.28, 0]}>
-            <RoundedBox args={[1.55, 0.54, 0.05]} radius={0.03} smoothness={2}>
-              <meshStandardMaterial color={isDark ? "#131c31" : "#ffffff"} roughness={0.3} metalness={0.12} />
+        {/* Top-Left Badge — comfortably framed inside canvas */}
+        <Float speed={1.9} rotationIntensity={0.06} floatIntensity={0.24}>
+          <group position={[-1.92, 1.48, 0.12]} rotation={[0.04, 0.24, 0]}>
+            <RoundedBox args={[1.42, 0.49, 0.05]} radius={0.03} smoothness={2}>
+              <meshStandardMaterial color={isDark ? "#131f38" : "#ffffff"} roughness={0.3} metalness={0.12} />
             </RoundedBox>
             <mesh position={[0, 0, 0.028]}>
-              <planeGeometry args={[1.5, 0.5]} />
+              <planeGeometry args={[1.38, 0.46]} />
               <meshBasicMaterial map={codeBadgeTex} toneMapped={false} />
             </mesh>
           </group>
         </Float>
 
-        {/* 3D Database Stack */}
-        <Float speed={2.4} rotationIntensity={0.12} floatIntensity={0.32}>
-          <group position={[2.3, 0.16, 0.72]}>
-            {[0, 0.24, 0.48].map((y, idx) => (
+        {/* Emerald Database Stack (Right) */}
+        <Float speed={2.3} rotationIntensity={0.08} floatIntensity={0.24}>
+          <group position={[2.02, 0.05, 0.52]}>
+            {[0, 0.22, 0.44].map((y, idx) => (
               <group key={idx} position={[0, y, 0]}>
                 <mesh castShadow>
-                  <cylinderGeometry args={[0.38, 0.38, 0.17, 32]} />
+                  <cylinderGeometry args={[0.35, 0.35, 0.16, 32]} />
                   <meshStandardMaterial
-                    color={idx === 2 ? accentColor : dbBodyColor}
-                    emissive={idx === 2 ? accentColor : "#000000"}
-                    emissiveIntensity={idx === 2 ? (isDark ? 0.25 : 0.15) : 0}
-                    metalness={0.5}
-                    roughness={0.3}
+                    color={idx === 2 ? "#10b981" : isDark ? "#334155" : "#0d9488"}
+                    emissive={idx === 2 ? "#10b981" : "#000000"}
+                    emissiveIntensity={idx === 2 ? 0.32 : 0}
+                    metalness={0.55}
+                    roughness={0.28}
                   />
                 </mesh>
-                <mesh position={[0.26, 0, 0.29]}>
+                <mesh position={[0.24, 0, 0.26]}>
                   <sphereGeometry args={[0.028, 12, 12]} />
-                  <meshBasicMaterial color={isDark ? "#bae6fd" : "#ffffff"} />
+                  <meshBasicMaterial color={idx === 2 ? "#fde68a" : "#6ee7b7"} />
                 </mesh>
               </group>
             ))}
           </group>
         </Float>
 
-        {/* Server Module Cube */}
-        <Float speed={2.1} rotationIntensity={0.14} floatIntensity={0.28}>
-          <group position={[-2.26, 0.18, 0.72]} rotation={[0.1, 0.35, 0]}>
-            <RoundedBox args={[0.72, 0.72, 0.72]} radius={0.07} smoothness={3} castShadow>
+        {/* Indigo / Amber Server Rack Cube (Left) */}
+        <Float speed={2.0} rotationIntensity={0.1} floatIntensity={0.22}>
+          <group position={[-2.02, 0.12, 0.52]} rotation={[0.08, 0.34, 0]}>
+            <RoundedBox args={[0.66, 0.66, 0.66]} radius={0.07} smoothness={3} castShadow>
               <meshStandardMaterial
-                color={isDark ? "#1e293b" : "#f97316"}
+                color={isDark ? "#312e81" : "#f97316"}
                 metalness={0.48}
-                roughness={0.3}
+                roughness={0.28}
               />
             </RoundedBox>
-            {[-0.16, 0, 0.16].map((y, idx) => (
-              <mesh key={idx} position={[0, y, 0.365]}>
-                <boxGeometry args={[0.48, 0.06, 0.015]} />
-                <meshStandardMaterial
-                  color={idx === 0 ? (isDark ? "#e2e8f0" : "#ffffff") : isDark ? "#475569" : "#7c2d12"}
-                  roughness={0.35}
-                />
-              </mesh>
+            {[
+              { y: 0.14, c: "#38bdf8" },
+              { y: 0, c: "#34d399" },
+              { y: -0.14, c: "#fbbf24" },
+            ].map((slot, idx) => (
+              <group key={idx}>
+                <mesh position={[0, slot.y, 0.335]}>
+                  <boxGeometry args={[0.42, 0.055, 0.015]} />
+                  <meshStandardMaterial color="#0f172a" roughness={0.4} />
+                </mesh>
+                <mesh position={[0.16, slot.y, 0.348]}>
+                  <sphereGeometry args={[0.022, 10, 10]} />
+                  <meshBasicMaterial color={slot.c} />
+                </mesh>
+              </group>
             ))}
           </group>
+        </Float>
+
+        {/* Small floating colored Moon/Sun accent — well inside canvas bounds */}
+        <Float speed={1.7} rotationIntensity={0.08} floatIntensity={0.16}>
+          <mesh position={[1.38, 2.08, -1.15]}>
+            <sphereGeometry args={[0.24, 28, 28]} />
+            <meshStandardMaterial
+              color={isDark ? "#bae6fd" : "#fbbf24"}
+              emissive={isDark ? "#38bdf8" : "#f97316"}
+              emissiveIntensity={isDark ? 0.95 : 0.65}
+              roughness={0.3}
+            />
+          </mesh>
         </Float>
       </Float>
     </group>
@@ -386,14 +524,14 @@ function DeveloperLaptop({ isDark }) {
 function CSSFallbackWorkstation() {
   return (
     <div className="w-full h-full flex items-center justify-center p-6">
-      <div className="animate-float-slow w-full max-w-sm rounded-2xl bg-stone-900 dark:bg-slate-900 border border-orange-300 dark:border-slate-600 shadow-2xl overflow-hidden">
-        <div className="flex items-center gap-1.5 px-4 py-2.5 bg-stone-800 dark:bg-slate-800 border-b border-stone-700 dark:border-slate-700">
-          <span className="w-2.5 h-2.5 rounded-full bg-orange-400" />
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-300" />
+      <div className="animate-float-slow w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden">
+        <div className="flex items-center gap-1.5 px-4 py-2.5 bg-slate-800 border-b border-slate-700">
+          <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
+          <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-          <span className="ml-2 text-xs font-mono-tech text-stone-200">server.js</span>
+          <span className="ml-2 text-xs font-mono-tech text-slate-200">server.js</span>
         </div>
-        <pre className="p-5 text-xs font-mono-tech text-stone-100 leading-relaxed">
+        <pre className="p-5 text-xs font-mono-tech text-slate-100 leading-relaxed">
 {`const app = express();
 await connectDB();
 
@@ -413,47 +551,61 @@ export default function HeroScene3D({ isDark = false }) {
       <ErrorBoundary fallback={<CSSFallbackWorkstation />}>
         <Canvas
           shadows
-          camera={{ position: [0, 1.35, 6.9], fov: 36 }}
+          camera={{ position: [0, 1.05, 7.6], fov: 39 }}
           dpr={[1, 2]}
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           className="w-full h-full"
         >
           <hemisphereLight
-            intensity={isDark ? 0.9 : 1.1}
-            color={isDark ? "#e2e8f0" : "#fff7ed"}
-            groundColor={isDark ? "#0f172a" : "#fed7aa"}
+            intensity={isDark ? 0.95 : 1.15}
+            color={isDark ? "#e0f2fe" : "#fff7ed"}
+            groundColor={isDark ? "#1e1b4b" : "#cbd5e1"}
           />
           <directionalLight
-            position={[5, 8, 6]}
-            intensity={isDark ? 1.35 : 1.55}
-            color={isDark ? "#f1f5f9" : "#ffffff"}
+            position={[6, 9, 7]}
+            intensity={isDark ? 1.35 : 1.5}
+            color="#ffffff"
             castShadow
             shadow-mapSize={[1024, 1024]}
           />
           <directionalLight
-            position={[-5, 3, -4]}
+            position={[-6, 3, -4]}
             intensity={0.75}
-            color={isDark ? "#bae6fd" : "#fdba74"}
+            color={isDark ? "#818cf8" : "#5eead4"}
+          />
+          <pointLight
+            position={[3, 2, 4]}
+            intensity={0.65}
+            color={isDark ? "#38bdf8" : "#fdba74"}
+            distance={12}
           />
 
           <DeveloperLaptop isDark={isDark} />
 
           <Sparkles
-            count={45}
-            scale={7.2}
-            size={isDark ? 2.1 : 1.8}
-            speed={0.4}
+            count={40}
+            scale={[5.6, 3.8, 3.5]}
+            size={2}
+            speed={0.45}
             opacity={isDark ? 0.72 : 0.45}
-            color={isDark ? "#f1f5f9" : "#f97316"}
+            color={isDark ? "#7dd3fc" : "#f59e0b"}
           />
 
           <ContactShadows
-            position={[0, -1.32, 0]}
-            opacity={isDark ? 0.42 : 0.24}
+            position={[0, -1.18, 0]}
+            opacity={isDark ? 0.45 : 0.24}
             scale={9}
-            blur={2.5}
+            blur={2.4}
             far={4}
-            color={isDark ? "#020617" : "#9a3412"}
+            color={isDark ? "#020617" : "#475569"}
+          />
+
+          <OrbitControls
+            enableZoom={false}
+            enablePan={false}
+            maxPolarAngle={Math.PI / 1.8}
+            minPolarAngle={Math.PI / 3.2}
+            dampingFactor={0.07}
           />
         </Canvas>
       </ErrorBoundary>

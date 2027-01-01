@@ -40,9 +40,10 @@ export default function ProjectsSection({ projects = [] }) {
   return (
     <section
       id="projects"
-      className="py-24 bg-[#fffbf7] dark:bg-[#0b1120] bg-theme-grid border-t border-orange-100 dark:border-slate-800/80 relative overflow-hidden"
+      className="py-24 bg-[#fafaf9] dark:bg-[#0b1222] bg-theme-grid border-t border-stone-200/80 dark:border-slate-800/80 relative overflow-hidden"
     >
-      <div className="pointer-events-none absolute top-20 right-1/4 w-96 h-96 rounded-full bg-orange-200/30 dark:bg-slate-200/6 blur-[110px]" />
+      <div className="pointer-events-none absolute top-20 right-1/4 w-96 h-96 rounded-full bg-teal-200/25 dark:bg-sky-500/10 blur-[110px]" />
+      <div className="pointer-events-none absolute bottom-10 left-1/4 w-80 h-80 rounded-full bg-orange-200/20 dark:bg-indigo-500/10 blur-[110px]" />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
         {/* Header */}
@@ -73,8 +74,8 @@ export default function ProjectsSection({ projects = [] }) {
                 onClick={() => setCategory(cat)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold transition border ${
                   category === cat
-                    ? "bg-gradient-to-r from-orange-600 to-orange-500 dark:from-slate-100 dark:to-slate-300 text-white dark:text-slate-900 border-transparent shadow-sm"
-                    : "bg-white dark:bg-slate-800 text-stone-600 dark:text-slate-300 border-orange-200 dark:border-slate-700 hover:border-orange-400 dark:hover:border-slate-400"
+                    ? "bg-gradient-to-r from-orange-500 to-amber-500 dark:from-sky-500 dark:to-indigo-500 text-white border-transparent shadow-sm"
+                    : "bg-white dark:bg-slate-800 text-stone-600 dark:text-slate-300 border-stone-200 dark:border-slate-700 hover:border-teal-400 dark:hover:border-sky-400"
                 }`}
               >
                 {cat}
@@ -128,14 +129,14 @@ export default function ProjectsSection({ projects = [] }) {
 
                       <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                         {project.featured ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-600 dark:bg-slate-100 text-white dark:text-slate-900 shadow">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500 text-stone-950 shadow">
                             <Sparkles className="w-3 h-3" />
                             Featured
                           </span>
                         ) : (
                           <span />
                         )}
-                        <span className="px-2.5 py-1 rounded-full text-[11px] font-mono-tech font-semibold bg-white/95 dark:bg-slate-900/90 text-orange-700 dark:text-slate-200 shadow-xs">
+                        <span className="px-2.5 py-1 rounded-full text-[11px] font-mono-tech font-semibold bg-white/95 dark:bg-slate-900/90 text-teal-700 dark:text-sky-300 shadow-xs">
                           {project.category}
                         </span>
                       </div>

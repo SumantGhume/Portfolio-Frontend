@@ -60,8 +60,8 @@ export default function TiltCard3D({
           style={{
             opacity: glarePos.opacity * 0.14,
             background: isDark
-              ? `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(226,232,240,0.85), transparent 62%)`
-              : `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(249,115,22,0.7), transparent 62%)`,
+              ? `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(103,232,249,0.75), rgba(129,140,248,0.22) 38%, transparent 66%)`
+              : `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(249,115,22,0.55), rgba(13,148,136,0.22) 40%, transparent 68%)`,
           }}
         />
       )}
